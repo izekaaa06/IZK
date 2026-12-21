@@ -1,0 +1,890 @@
+
+/* ========================================
+   IZK V1 — CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #f5f5f3;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.header {
+    width: 100%;
+    height: 90px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #dededb;
+}
+
+.logo {
+    color: #171717;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navigation a {
+    color: #555;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #000;
+}
+
+
+/* ========================================
+   PÁGINA DE INICIO
+======================================== */
+
+.home {
+    min-height: calc(100vh - 155px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.home-content {
+    padding: 60px 20px;
+}
+
+.eyebrow {
+    margin-bottom: 22px;
+
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.home h1 {
+    font-size: 65px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+
+.home-description {
+    margin-top: 25px;
+
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   BOTÓN DE INICIO
+======================================== */
+
+.enter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 40px;
+    padding: 16px 24px;
+
+    border: 1px solid #171717;
+
+    color: #171717;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.enter-button:hover {
+    background: #171717;
+    color: white;
+}
+
+.enter-button span {
+    font-size: 18px;
+}
+
+
+/* ========================================
+   INTRODUCCIÓN DE SELECCIÓN
+======================================== */
+
+.intro {
+    padding: 75px 20px 35px;
+    text-align: center;
+}
+
+.intro .eyebrow {
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    margin-top: 15px;
+
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   ESTRUCTURA DEL CARRUSEL
+======================================== */
+
+.records-section {
+    width: 100%;
+    padding: 35px 5% 60px;
+}
+
+.records-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ÁREA VISIBLE DEL CARRUSEL */
+
+.records-viewport {
+    flex: 1;
+    min-width: 0;
+    height: 440px;
+
+    overflow: hidden;
+
+    perspective: 1200px;
+}
+
+/* CONTENEDOR DE LOS DISCOS */
+
+.records-track {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    transform-style: preserve-3d;
+}
+
+
+/* ========================================
+   CONFIGURACIÓN DE LOS DISCOS
+======================================== */
+
+.record-card {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 264px;
+    flex: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform-style: preserve-3d;
+    transform-origin: center;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s ease;
+}
+
+/* IMAGEN DEL DISCO */
+
+.record-card img {
+    display: block;
+
+    width: 264px;
+    height: 264px;
+    max-width: none;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.20))
+        drop-shadow(8px 12px 8px rgba(0, 0, 0, 0.13));
+
+    backface-visibility: hidden;
+
+    transition: filter 0.5s ease;
+}
+
+/* NOMBRE DEL DISCO */
+
+.record-card p {
+    margin-top: 15px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   POSICIÓN CENTRAL
+======================================== */
+
+.record-card[data-position="center"] {
+    z-index: 3;
+
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(80px)
+        scale(1.12);
+}
+
+.record-card[data-position="center"] img {
+    filter:
+        drop-shadow(4px 6px 3px rgba(0, 0, 0, 0.23))
+        drop-shadow(12px 18px 12px rgba(0, 0, 0, 0.18));
+}
+
+
+/* ========================================
+   POSICIÓN IZQUIERDA
+======================================== */
+
+.record-card[data-position="left"] {
+    z-index: 2;
+
+    opacity: 0.8;
+    pointer-events: auto;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(-205px)
+        rotateY(32deg)
+        scale(0.78);
+}
+
+
+/* ========================================
+   POSICIÓN DERECHA
+======================================== */
+
+.record-card[data-position="right"] {
+    z-index: 2;
+
+    opacity: 0.8;
+    pointer-events: auto;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(205px)
+        rotateY(-32deg)
+        scale(0.78);
+}
+
+
+/* ========================================
+   DISCOS OCULTOS
+======================================== */
+
+.record-card[data-position="hidden"] {
+    z-index: 1;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(-150px)
+        scale(0.5);
+}
+
+
+/* ========================================
+   BOTONES DEL CARRUSEL
+======================================== */
+
+.arrow-button {
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ccc;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #171717;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.arrow-button:hover {
+    background: #171717;
+    color: white;
+}
+
+
+/* ========================================
+   CONTADOR DE DISCOS
+======================================== */
+
+.record-counter {
+    margin-top: 35px;
+
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+footer {
+    padding: 25px;
+
+    border-top: 1px solid #dededb;
+
+    text-align: center;
+}
+
+footer p {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   ROTACIÓN DE LOS DISCOS
+======================================== */
+
+.record-card img {
+    animation: vinylRotation 8s linear infinite;
+    transform-origin: center center;
+}
+
+/* GIRO CONTINUO */
+
+@keyframes vinylRotation {
+    from {
+        transform: rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+/* ========================================
+   PANTALLA DE INICIO — VIDEO
+======================================== */
+
+.home-screen {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #000;
+}
+
+/* VIDEO */
+
+.background-video {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 1;
+}
+
+/* CAPA SOBRE EL VIDEO */
+
+.video-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background: rgba(0, 0, 0, 0.15);
+
+    pointer-events: none;
+}
+
+/* BOTÓN PNG CENTRAL */
+
+.home-title {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.home-title img {
+    display: block;
+
+    width: 660px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.home-title:hover {
+    transform: scale(1.08);
+    opacity: 0.85;
+}
+
+
+/* ========================================
+   IZK V1 — PANTALLA DE VISUALIZACIÓN
+======================================== */
+
+/* ========================================
+   AJUSTES MANUALES
+   MODIFICÁ ESTOS VALORES A TU GUSTO
+======================================== */
+
+.vista-screen {
+    --player-x: 110px;
+    --player-y: 90px;
+    --player-width: 280px;
+
+    --disc-x: 160px;
+    --disc-y: 150px;
+    --disc-size: 170px;
+
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+/* ========================================
+   FONDO ESTÁTICO
+======================================== */
+
+.vista-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* ========================================
+   REPRODUCTOR WINDOWS 98
+======================================== */
+
+.cd-player-window {
+    position: absolute;
+
+    top: var(--player-y);
+    left: var(--player-x);
+
+    z-index: 5;
+
+    width: var(--player-width);
+    max-width: calc(100vw - 20px);
+
+    padding: 3px;
+
+    background: #c0c0c0;
+
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    box-shadow:
+        2px 2px 0 #000,
+        5px 5px 12px rgba(0, 0, 0, 0.35);
+
+    color: #111;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+/* BARRA SUPERIOR */
+
+.cd-titlebar {
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 0 6px;
+
+    background: linear-gradient(90deg, #000080, #1084d0);
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cd-icon {
+    font-size: 15px;
+}
+
+.cd-window-buttons {
+    display: flex;
+    gap: 3px;
+    margin-left: auto;
+}
+
+.cd-window-buttons span {
+    width: 20px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c0c0c0;
+    color: #111;
+
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* MENÚ */
+
+.cd-menu {
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 0 6px;
+
+    font-size: 11px;
+}
+
+.cd-menu span {
+    text-decoration: underline;
+    cursor: default;
+}
+
+/* PANTALLA CENTRAL */
+
+.cd-display {
+    height: 175px;
+    padding: 3px;
+
+    background: #fff;
+
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+.cd-display-content {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+}
+
+/* CONTROLES */
+
+.cd-controls {
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 3px;
+
+    background: #c0c0c0;
+}
+
+.cd-controls button,
+.cd-volume button {
+    height: 27px;
+    min-width: 29px;
+
+    background: #c0c0c0;
+    color: #111;
+
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cd-controls button:first-child {
+    flex: 1;
+}
+
+.cd-controls button:active,
+.cd-volume button:active {
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
+
+/* BARRAS */
+
+.cd-controls input[type="range"],
+.cd-volume input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    height: 6px;
+    background: #fff;
+
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+
+    cursor: pointer;
+}
+
+.cd-controls input[type="range"] {
+    flex: 2;
+    min-width: 25px;
+}
+
+.cd-controls input[type="range"]::-webkit-slider-thumb,
+.cd-volume input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 10px;
+    height: 18px;
+
+    background: #c0c0c0;
+
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+}
+
+/* TIEMPOS */
+
+.cd-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+
+    padding: 3px 2px;
+}
+
+.cd-time {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 4px;
+
+    background: #c0c0c0;
+
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.cd-time span:last-child {
+    font-family: monospace;
+    font-weight: bold;
+}
+
+/* VOLUMEN */
+
+.cd-volume {
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+
+    padding: 2px 5px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.cd-volume button {
+    min-width: 21px;
+    height: 19px;
+    font-size: 12px;
+}
+
+.cd-volume input {
+    width: 75px;
+}
+
+/* ========================================
+   DISCO GIRATORIO
+======================================== */
+
+.vista-disc {
+    position: absolute;
+
+    top: var(--disc-y);
+    left: var(--disc-x);
+
+    z-index: 6;
+
+    width: var(--disc-size);
+    height: var(--disc-size);
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.35));
+
+    transform-origin: center center;
+}
+
+/* EL GIRO SOLO SE ACTIVA AL REPRODUCIR */
+
+.vista-disc.is-playing {
+    animation: vistaDiscRotation 3s linear infinite;
+}
+
+@keyframes vistaDiscRotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   VOLVER A SELECCIÓN
+======================================== */
+
+.vista-back {
+    position: absolute;
+    top: 300px;
+    right: 520px;
+    width: 315px;
+    height: 85px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vista-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.vista-back:hover img {
+    transform: scale(1.1);
+}

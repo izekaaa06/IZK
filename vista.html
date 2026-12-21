@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZK V1 | Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+</head>
+
+<body class="vista-page">
+
+    <main class="vista-screen">
+
+        <!-- FONDO ESTÁTICO -->
+
+        <img
+            id="recordBackground"
+            class="vista-background"
+            src=""
+            alt=""
+        >
+
+        <!-- REPRODUCTOR WINDOWS 98 -->
+
+        <section class="cd-player-window">
+
+            <div class="cd-titlebar">
+                <span class="cd-icon">💿</span>
+                <span>CD Player</span>
+
+                <div class="cd-window-buttons">
+                    <span>_</span>
+                    <span>□</span>
+                    <span>×</span>
+                </div>
+            </div>
+
+            <nav class="cd-menu">
+                <span>Disc</span>
+                <span>View</span>
+                <span>Options</span>
+                <span>Help</span>
+            </nav>
+
+            <div class="cd-display">
+                <div class="cd-display-content"></div>
+            </div>
+
+            <div class="cd-controls">
+
+                <button id="playPauseButton" title="Reproducir / Pausar">
+                    ▶
+                </button>
+
+                <button id="stopButton" title="Detener">
+                    ■
+                </button>
+
+                <button id="previousButton" title="Volver al inicio">
+                    ◀◀
+                </button>
+
+                <input
+                    type="range"
+                    id="seekBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    title="Progreso de la canción"
+                >
+
+                <button id="nextButton" title="Final de la canción">
+                    ▶▶
+                </button>
+
+            </div>
+
+            <div class="cd-information">
+
+                <div class="cd-time">
+                    <span>Total Play:</span>
+                    <span id="totalTime">00:00</span>
+                </div>
+
+                <div class="cd-time">
+                    <span>Track:</span>
+                    <span id="currentTime">00:00</span>
+                </div>
+
+            </div>
+
+            <div class="cd-volume">
+                <span>VOL</span>
+
+                <button id="volumeDown" title="Bajar volumen">−</button>
+
+                <input
+                    type="range"
+                    id="volumeBar"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value="0.7"
+                >
+
+                <button id="volumeUp" title="Subir volumen">+</button>
+            </div>
+
+        </section>
+
+        <!-- DISCO GIRATORIO -->
+
+        <img
+            id="recordDisc"
+            class="vista-disc"
+            src=""
+            alt="Disco seleccionado"
+        >
+
+        <!-- VOLVER A SELECCIÓN -->
+
+        <a href="seleccion.html" class="vista-back" title="Volver a selección">
+    <img src="imagenes/atras.png" alt="Volver a selección">
+</a>
+        <!-- AUDIO -->
+
+        <audio id="recordAudio" preload="metadata"></audio>
+
+    </main>
+
+    <script src="vista.js"></script>
+
+</body>
+</html>
