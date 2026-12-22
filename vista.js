@@ -165,6 +165,10 @@ if (disco) {
     imagenDisco.src = disco.imagen;
     audio.src = disco.cancion;
 
+    document.querySelector(".vista-screen").style.setProperty(
+        "--vista-fondo",
+        `url("${disco.fondo}")`
+    );
     fondo.onerror = () => {
         console.error("No se pudo encontrar la imagen de fondo:", disco.fondo);
     };
